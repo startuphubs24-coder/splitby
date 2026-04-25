@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import { BarChart, Bar, XAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import type { Expense } from '@/types';
 
 interface GroupAnalyticsProps {
@@ -9,7 +9,7 @@ interface GroupAnalyticsProps {
 
 const COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'];
 
-export default function GroupAnalytics({ expenses, members }: GroupAnalyticsProps) {
+export default function GroupAnalytics({ expenses }: GroupAnalyticsProps) {
   const analytics = useMemo(() => {
     // 1. Total Expenses
     const totalExpenses = expenses.reduce((sum, exp) => sum + Number(exp.amount), 0);
@@ -110,7 +110,7 @@ export default function GroupAnalytics({ expenses, members }: GroupAnalyticsProp
                   paddingAngle={2}
                   dataKey="value"
                 >
-                  {analytics.categoryData.map((entry, index) => (
+                  {analytics.categoryData.map((_, index) => (
                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
